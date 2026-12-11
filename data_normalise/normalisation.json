@@ -1,0 +1,48 @@
+{
+ "axes": [
+  "ax",
+  "ay",
+  "az",
+  "gx",
+  "gy",
+  "gz"
+ ],
+ "moyenne": [
+  -0.145733,
+  -0.101426,
+  0.904969,
+  -6.179447,
+  -4.853906,
+  -0.605216
+ ],
+ "ecart_type": [
+  0.418973,
+  0.383574,
+  0.37782,
+  66.065863,
+  31.155789,
+  80.625555
+ ],
+ "test": [
+  "valentin_cercle_1.csv",
+  "valentin_cercle_16.csv",
+  "valentin_cercle_19.csv",
+  "valentin_cercle_3.csv",
+  "valentin_cercle_9.csv",
+  "valentin_eclair_1.csv",
+  "valentin_eclair_16.csv",
+  "valentin_eclair_3.csv",
+  "valentin_eclair_5.csv",
+  "valentin_eclair_7.csv",
+  "valentin_fente_11.csv",
+  "valentin_fente_15.csv",
+  "valentin_fente_17.csv",
+  "valentin_fente_3.csv",
+  "valentin_fente_8.csv",
+  "valentin_huit_12.csv",
+  "valentin_huit_15.csv",
+  "valentin_huit_16.csv",
+  "valentin_huit_17.csv",
+  "valentin_huit_3.csv"
+ ]
+}

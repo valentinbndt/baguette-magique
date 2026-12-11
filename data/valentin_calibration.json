@@ -1,0 +1,23 @@
+{
+  "nom": "valentin",
+  "date": "2026-12-11T09:49:52.388Z",
+  "gyro_biais_dps": {
+    "gx": 0,
+    "gy": 0,
+    "gz": 0
+  },
+  "acc_moyenne_g": {
+    "ax": 0,
+    "ay": 0,
+    "az": 0
+  },
+  "gravite_mesuree_g": 0,
+  "bruit_ecart_type": {
+    "ax": 0,
+    "ay": 0,
+    "az": 0,
+    "gx": 0,
+    "gy": 0,
+    "gz": 0
+  }
+}

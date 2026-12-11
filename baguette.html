@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Baguette magique</title>
+<style>
+html,body{margin:0;height:100%;font:13px Tahoma,Arial,sans-serif;background:#d4d0c8}
+body{display:flex;flex-direction:column}
+#bar{padding:4px;border-bottom:1px solid #808080;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.p{flex:1;display:flex;min-height:0;padding:6px;gap:6px}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+#big{font-size:28px;text-align:center;padding:10px;background:#fff;border:1px inset}
+pre,#log{margin:0;background:#fff;border:1px inset;padding:4px;font:12px monospace}
+#log{flex:1;overflow:auto}
+canvas{flex:1;width:100%;min-height:0;background:#fff;border:1px inset}
+select[size]{flex:1;font:12px monospace}
+.w{color:#a00}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="bar">
+ <button id="tRec">Enregistrement</button><button id="tView">Revoir</button> |
+ <button id="bCon">Connecter</button> <b id="hz">0 Hz</b> |
+ <button id="bDir">Dossier</button> <span id="dir">aucun</span> |
+ Nom <input id="name" value="valentin" size="10">
+</div>
+
+<div class="p" id="pRec">
+ <div class="col" style="width:330px">
+  <pre id="raw">ax -   gx -
+ay -   gy -
+az -   gz -</pre>
+  <div>Classe (1-4) : <select id="cls"><option>cercle</option><option>eclair</option><option>fente</option><option>huit</option></select></div>
+  <div>Décompte <select id="cd"><option value="0">0 s</option><option value="1">1 s</option><option value="3" selected>3 s</option></select>
+   <label><input type="checkbox" id="loop"> en continu</label> x<input id="loopN" value="20" size="3"></div>
+  <div><button id="bRec">Enregistrer (Espace)</button> <button id="bUndo">Annuler dernier</button> <button id="bCal">Calibrer</button></div>
+  <div id="next">Prochain : -</div>
+  <div id="cal">Non calibré</div>
+ </div>
+ <div class="col" style="flex:1"><div id="big">Prêt</div><div id="log"></div></div>
+</div>
+
+<div class="p" id="pView" hidden>
+ <div class="col" style="width:260px">
+  <div><button id="bLoad">Charger</button> <select id="vf"><option value="">toutes</option><option>cercle</option><option>eclair</option><option>fente</option><option>huit</option></select>
+   <label><input type="checkbox" id="vs" checked> synth.</label></div>
+  <select id="list" size="20"></select>
+  <button id="bDel">Supprimer le fichier</button>
+ </div>
+ <div class="col" style="flex:1"><div id="info">-</div><canvas id="cA"></canvas><canvas id="cG"></canvas></div>
+</div>
+
+<script>
+const $=i=>document.getElementById(i),AX=['ax','ay','az','gx','gy','gz'],CL=['cercle','eclair','fente','huit'],N=200;
+let dir=null,last=null,cnt=0,st='idle',buf=[],num={},cal=null,undo=[],loopOn=false,done=0,tmr,files=[],sel=-1,w=null;
+const log=(m,c)=>{const d=document.createElement('div');d.textContent=m;if(c)d.className=c;$('log').prepend(d)};
+const big=t=>$('big').textContent=t;
+const fname=(c,n)=>`${$('name').value.trim()||'valentin'}_${c}_${n}.csv`;
+
+// --- onglets
+$('tRec').onclick=()=>{$('pRec').hidden=false;$('pView').hidden=true};
+$('tView').onclick=()=>{$('pRec').hidden=true;$('pView').hidden=false;draw()};
+
+// --- série
+$('bCon').onclick=async()=>{
+ try{const p=await navigator.serial.requestPort();await p.open({baudRate:115200});
+  const e=new TextEncoderStream();e.readable.pipeTo(p.writable);w=e.writable.getWriter();w.write('t\n');
+  const d=new TextDecoderStream();p.readable.pipeTo(d.writable);const r=d.readable.getReader();let b='';
+  $('bCon').textContent='Connecté';
+  for(;;){const{value,done:f}=await r.read();if(f)break;b+=value;let i;while((i=b.indexOf('\n'))>=0){line(b.slice(0,i));b=b.slice(i+1)}}
+ }catch(e){log('Série : '+e.message,'w')}
+ $('bCon').textContent='Connecter';
+};
+function line(l){
+ const k={};for(const p of l.split(',')){const j=p.indexOf(':');if(j>0)k[p.slice(0,j)]=+p.slice(j+1)}
+ if(k.gx===undefined){return}
+ const s={ax:k.ax_x100/100,ay:k.ay_x100/100,az:k.az_x100/100,gx:k.gx,gy:k.gy,gz:k.gz};
+ if(AX.some(a=>isNaN(s[a])))return;
+ last=s;cnt++;
+ if(st==='rec'||st==='cal'){buf.push(s);if(buf.length==N){const m=st;st='save';m=='cal'?endCal(buf):save(buf)}}
+}
+setInterval(()=>{if(last)$('raw').textContent=`ax ${f(last.ax,3)}   gx ${f(last.gx,1)}\nay ${f(last.ay,3)}   gy ${f(last.gy,1)}\naz ${f(last.az,3)}   gz ${f(last.gz,1)}`},100);
+setInterval(()=>{$('hz').textContent=cnt+' Hz';cnt=0},1000);
+const f=(v,d)=>v.toFixed(d).padStart(8);
+
+// --- dossier + numérotation
+$('bDir').onclick=async()=>{try{dir=await showDirectoryPicker({id:'data',mode:'readwrite'});$('dir').textContent=dir.name;await scan()}catch(e){}};
+async function scan(){
+ num={cercle:0,eclair:0,fente:0,huit:0};
+ const re=/^(.+)_(cercle|eclair|fente|huit)_(\d+)\.csv$/,nm=$('name').value.trim()||'valentin';
+ for await(const[n]of dir.entries()){const m=n.match(re);if(m&&m[1]==nm)num[m[2]]=Math.max(num[m[2]],+m[3]+1)}
+ nxt();
+}
+const nxt=()=>$('next').textContent='Prochain : '+(dir?fname($('cls').value,num[$('cls').value]):'choisir le dossier');
+$('cls').onchange=nxt;$('name').onchange=()=>dir&&scan();
+
+// --- capture
+function beep(h){try{const a=beep.c=beep.c||new AudioContext(),o=a.createOscillator();o.frequency.value=h;o.connect(a.destination);o.start();o.stop(a.currentTime+.1)}catch(e){}}
+function start(){
+ if(st!='idle')return;
+ if(!dir){log('Choisissez le dossier data','w');loopOn=false;$('bRec').textContent='Enregistrer (Espace)';return}
+ let n=+$('cd').value||(loopOn?1:0);st='cd';
+ const t=()=>{if(st!='cd')return;if(n>0){big((loopOn?`[${done+1}] `:'')+n);beep(660);n--;tmr=setTimeout(t,1000)}else{big('GO !');beep(1320);buf=[];st='rec'}};t();
+}
+async function save(d){
+ const c=$('cls').value,b=cal||{gx:0,gy:0,gz:0};let n=num[c];
+ for(;;){try{await dir.getFileHandle(fname(c,n));n++}catch(e){break}}
+ let s='i,t_ms,ax,ay,az,gx,gy,gz\n';
+ d.forEach((r,i)=>s+=`${i},${i*10},${r.ax.toFixed(4)},${r.ay.toFixed(4)},${r.az.toFixed(4)},${(r.gx-b.gx).toFixed(2)},${(r.gy-b.gy).toFixed(2)},${(r.gz-b.gz).toFixed(2)}\n`);
+ const nm=fname(c,n);
+ try{const h=await(await dir.getFileHandle(nm,{create:true})).createWritable();await h.write(s);await h.close()}
+ catch(e){log('Erreur '+nm+' : '+e.message,'w');st='idle';loopOn=false;return}
+ num[c]=n+1;undo.push(nm);big('✓ '+nm);log(nm+(cal?'':' (sans calibration)'));nxt();st='idle';
+ if(loopOn){done++;if(done>=(+$('loopN').value||1e9)){loopOn=false;big('Série terminée');$('bRec').textContent='Enregistrer (Espace)'}else tmr=setTimeout(start,400)}
+}
+function rec(){
+ if(loopOn||st=='cd'&&$('loop').checked){loopOn=false;clearTimeout(tmr);if(st=='cd')st='idle';big('Arrêté');$('bRec').textContent='Enregistrer (Espace)';return}
+ if($('loop').checked){loopOn=true;done=0;$('bRec').textContent='Arrêter (Espace)'}
+ start();
+}
+$('bRec').onclick=e=>{e.target.blur();rec()};
+$('bUndo').onclick=async()=>{const n=undo.pop();if(!n)return;await dir.removeEntry(n);log('Supprimé '+n,'w');await scan()};
+$('bCal').onclick=()=>{if(st=='idle'){buf=[];st='cal';big('Calibration : ne bougez pas')}};
+function endCal(d){
+ const m=k=>d.reduce((s,r)=>s+r[k],0)/N,sd=k=>{const u=m(k);return Math.sqrt(d.reduce((s,r)=>s+(r[k]-u)**2,0)/N)};
+ st='idle';
+ if(Math.max(sd('gx'),sd('gy'),sd('gz'))>2){big('Calibration ratée (bougé)');return}
+ cal={gx:m('gx'),gy:m('gy'),gz:m('gz')};big('Calibré');
+ $('cal').textContent=`Biais gyro : ${cal.gx.toFixed(2)} / ${cal.gy.toFixed(2)} / ${cal.gz.toFixed(2)} °/s`;
+}
+addEventListener('keydown',e=>{
+ if($('pRec').hidden||e.target.tagName=='INPUT'&&e.target.type!='checkbox')return;
+ if(e.code=='Space'){e.preventDefault();if(!e.repeat)rec()}
+ const k='1234'.indexOf(e.key);if(k>=0){$('cls').value=CL[k];nxt()}
+});
+
+// --- revoir
+$('bLoad').onclick=async()=>{
+ if(!dir){try{dir=await showDirectoryPicker({id:'data',mode:'readwrite'});$('dir').textContent=dir.name;await scan()}catch(e){return}}
+ const syn=new Set();
+ try{(await(await(await dir.getFileHandle('augmentation_manifest.csv')).getFile()).text()).split('\n').forEach(l=>syn.add(l.split(',')[0]))}catch(e){}
+ files=[];
+ for await(const[n,h]of dir.entries()){const m=n.match(/_(cercle|eclair|fente|huit)_(\d+)\.csv$/);if(!m)continue;
+  const L=(await(await h.getFile()).text()).trim().split('\n').slice(1).map(l=>l.split(',').map(Number));
+  const a=L.map(r=>Math.hypot(r[5],r[6],r[7])),s=a.findIndex(v=>v>50),e=a.length-1-[...a].reverse().findIndex(v=>v>50);
+  files.push({n,c:m[1],k:+m[2],syn:syn.has(n),L,s,e})}
+ files.sort((a,b)=>CL.indexOf(a.c)-CL.indexOf(b.c)||a.k-b.k);list();
+};
+function list(){
+ const v=$('vf').value,s=$('vs').checked;$('list').innerHTML='';
+ files.forEach((x,i)=>{if(v&&x.c!=v||!s&&x.syn)return;const o=new Option(`${x.c} ${x.k}${x.syn?' S':''}${x.s<=2||x.e>=N-3?' !':''}`,i);$('list').add(o)});
+}
+$('vf').onchange=$('vs').onchange=list;
+$('list').onchange=()=>{sel=+$('list').value;draw()};
+$('bDel').onclick=async()=>{const x=files[sel];if(!x||!confirm('Supprimer '+x.n+' ?'))return;await dir.removeEntry(x.n);
+ const i=$('list').selectedIndex;files.splice(sel,1);list();if($('list').length){$('list').selectedIndex=Math.min(i,$('list').length-1);$('list').onchange()}scan()};
+function draw(){
+ const x=files[sel];if(!x)return;
+ $('info').innerHTML=`<b>${x.n}</b> ${x.syn?'(synthétique)':'(réel)'} — geste ${(x.s/100).toFixed(2)} s → ${(x.e/100).toFixed(2)} s`+(x.s<=2?' <span class=w>commencé avant</span>':'')+(x.e>=N-3?' <span class=w>pas fini</span>':'');
+ plot($('cA'),x,[2,3,4],1.2);plot($('cG'),x,[5,6,7],50);
+}
+function plot(cv,x,cols,mn){
+ const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight,c=cv.getContext('2d');let m=mn;
+ x.L.forEach(r=>cols.forEach(j=>m=Math.max(m,Math.abs(r[j]))));
+ const X=i=>i*W/(N-1),Y=v=>H/2-v/m*H/2*.95;
+ c.fillStyle='#dfd';if(x.s>=0)c.fillRect(X(x.s),0,X(x.e)-X(x.s),H);
+ c.fillStyle='#000';c.fillText(m.toFixed(1)+(mn>1?' °/s':' g'),2,10);c.strokeStyle='#aaa';c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();
+ ['#d00','#080','#00d'].forEach((col,k)=>{c.strokeStyle=col;c.beginPath();x.L.forEach((r,i)=>c.lineTo(X(i),Y(r[cols[k]])));c.stroke()});
+}
+addEventListener('resize',draw);
+</script></body></html>
