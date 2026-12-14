@@ -6,7 +6,7 @@ import csv, json, os, re
 import numpy as np
 
 AXES = ["ax", "ay", "az", "gx", "gy", "gz"]
-CLASSES = ["cercle", "eclair", "expe", "huit"]
+CLASSES = ["cercle", "eclair", "expe", "huit", "triangle"]
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs("data_normalise", exist_ok=True)
 rng = np.random.default_rng(42)
@@ -19,14 +19,14 @@ if os.path.exists("data/augmentation_manifest.csv"):
 # Chargement
 gestes = []
 for f in sorted(os.listdir("data")):
-    m = re.match(r"^.+_(cercle|eclair|expe|huit)_\d+\.csv$", f)
+    m = re.match(r"^.+_(cercle|eclair|expe|huit|triangle)_\d+\.csv$", f)
     if m:
         x = np.loadtxt("data/" + f, delimiter=",", skiprows=1, usecols=range(2, 8))
         gestes.append((f, CLASSES.index(m[1]), source.get(f, f), x))
 
 # Choix des gestes de test (5 vrais par classe)
 test = set()
-for c in range(4):
+for c in range(len(CLASSES)):
     vrais = [f for f, y, s, x in gestes if y == c and f == s]
     test.update(rng.choice(vrais, 5, replace=False))
 

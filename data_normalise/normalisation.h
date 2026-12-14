@@ -1,3 +1,3 @@
 // x_norm = (x - NORM_MOY[k]) / NORM_ECT[k]  ordre : ax ay az gx gy gz
-const float NORM_MOY[6] = {-0.145733f, -0.101426f, 0.904969f, -6.179447f, -4.853906f, -0.605216f};
-const float NORM_ECT[6] = {0.418973f, 0.383574f, 0.377820f, 66.065863f, 31.155789f, 80.625555f};
+const float NORM_MOY[6] = {-0.110806f, -0.077999f, 0.930206f, -4.914453f, -2.791853f, -0.518711f};
+const float NORM_ECT[6] = {0.413864f, 0.369446f, 0.359951f, 63.087260f, 29.232956f, 80.947823f};

@@ -8,20 +8,20 @@
   "gz"
  ],
  "moyenne": [
-  -0.145733,
-  -0.101426,
-  0.904969,
-  -6.179447,
-  -4.853906,
-  -0.605216
+  -0.110806,
+  -0.077999,
+  0.930206,
+  -4.914453,
+  -2.791853,
+  -0.518711
  ],
  "ecart_type": [
-  0.418973,
-  0.383574,
-  0.37782,
-  66.065863,
-  31.155789,
-  80.625555
+  0.413864,
+  0.369446,
+  0.359951,
+  63.08726,
+  29.232956,
+  80.947823
  ],
  "test": [
   "valentin_cercle_1.csv",
@@ -43,6 +43,11 @@
   "valentin_huit_15.csv",
   "valentin_huit_16.csv",
   "valentin_huit_17.csv",
-  "valentin_huit_3.csv"
+  "valentin_huit_3.csv",
+  "valentin_triangle_11.csv",
+  "valentin_triangle_12.csv",
+  "valentin_triangle_2.csv",
+  "valentin_triangle_3.csv",
+  "valentin_triangle_4.csv"
  ]
 }

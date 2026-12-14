@@ -51,6 +51,8 @@ def ajoute(chemin, classe, personne, type_="inconnu", x=None):
 synth = {l["fichier"] for l in csv.DictReader(open("data/augmentation_manifest.csv", encoding="utf-8"))}
 for f in sorted(glob.glob("data/valentin_*_*.csv")):
     m = re.match(r"valentin_(\w+?)_\d+\.csv", os.path.basename(f))
+    if m[1] == "triangle":          # ce sont ceux d'Aude, déjà comptés plus bas
+        continue
     x = np.loadtxt(f, delimiter=",", skiprows=1, usecols=range(2, 8), dtype=np.float32)
     ajoute(f, m[1], "valentin", "synthetique" if os.path.basename(f) in synth else "reel", x)
 
