@@ -26,7 +26,7 @@ select[size]{flex:1;font:12px monospace}
   <pre id="raw">ax -   gx -
 ay -   gy -
 az -   gz -</pre>
-  <div>Classe (1-4) : <select id="cls"><option>cercle</option><option>eclair</option><option>fente</option><option>huit</option></select></div>
+  <div>Classe (1-4) : <select id="cls"><option>cercle</option><option>eclair</option><option>expe</option><option>huit</option></select></div>
   <div>Décompte <select id="cd"><option value="0">0 s</option><option value="1">1 s</option><option value="3" selected>3 s</option></select>
    <label><input type="checkbox" id="loop"> en continu</label> x<input id="loopN" value="20" size="3"></div>
   <div><button id="bRec">Enregistrer (Espace)</button> <button id="bUndo">Annuler dernier</button> <button id="bCal">Calibrer</button></div>
@@ -38,7 +38,7 @@ az -   gz -</pre>
 
 <div class="p" id="pView" hidden>
  <div class="col" style="width:260px">
-  <div><button id="bLoad">Charger</button> <select id="vf"><option value="">toutes</option><option>cercle</option><option>eclair</option><option>fente</option><option>huit</option></select>
+  <div><button id="bLoad">Charger</button> <select id="vf"><option value="">toutes</option><option>cercle</option><option>eclair</option><option>expe</option><option>huit</option></select>
    <label><input type="checkbox" id="vs" checked> synth.</label></div>
   <select id="list" size="20"></select>
   <button id="bDel">Supprimer le fichier</button>
@@ -47,7 +47,7 @@ az -   gz -</pre>
 </div>
 
 <script>
-const $=i=>document.getElementById(i),AX=['ax','ay','az','gx','gy','gz'],CL=['cercle','eclair','fente','huit'],N=200;
+const $=i=>document.getElementById(i),AX=['ax','ay','az','gx','gy','gz'],CL=['cercle','eclair','expe','huit'],N=200;
 let dir=null,last=null,cnt=0,st='idle',buf=[],num={},cal=null,undo=[],loopOn=false,done=0,tmr,files=[],sel=-1,w=null;
 const log=(m,c)=>{const d=document.createElement('div');d.textContent=m;if(c)d.className=c;$('log').prepend(d)};
 const big=t=>$('big').textContent=t;
@@ -82,8 +82,8 @@ const f=(v,d)=>v.toFixed(d).padStart(8);
 // --- dossier + numérotation
 $('bDir').onclick=async()=>{try{dir=await showDirectoryPicker({id:'data',mode:'readwrite'});$('dir').textContent=dir.name;await scan()}catch(e){}};
 async function scan(){
- num={cercle:0,eclair:0,fente:0,huit:0};
- const re=/^(.+)_(cercle|eclair|fente|huit)_(\d+)\.csv$/,nm=$('name').value.trim()||'valentin';
+ num={cercle:0,eclair:0,expe:0,huit:0};
+ const re=/^(.+)_(cercle|eclair|expe|huit)_(\d+)\.csv$/,nm=$('name').value.trim()||'valentin';
  for await(const[n]of dir.entries()){const m=n.match(re);if(m&&m[1]==nm)num[m[2]]=Math.max(num[m[2]],+m[3]+1)}
  nxt();
 }
@@ -136,7 +136,7 @@ $('bLoad').onclick=async()=>{
  const syn=new Set();
  try{(await(await(await dir.getFileHandle('augmentation_manifest.csv')).getFile()).text()).split('\n').forEach(l=>syn.add(l.split(',')[0]))}catch(e){}
  files=[];
- for await(const[n,h]of dir.entries()){const m=n.match(/_(cercle|eclair|fente|huit)_(\d+)\.csv$/);if(!m)continue;
+ for await(const[n,h]of dir.entries()){const m=n.match(/_(cercle|eclair|expe|huit)_(\d+)\.csv$/);if(!m)continue;
   const L=(await(await h.getFile()).text()).trim().split('\n').slice(1).map(l=>l.split(',').map(Number));
   const a=L.map(r=>Math.hypot(r[5],r[6],r[7])),s=a.findIndex(v=>v>50),e=a.length-1-[...a].reverse().findIndex(v=>v>50);
   files.push({n,c:m[1],k:+m[2],syn:syn.has(n),L,s,e})}

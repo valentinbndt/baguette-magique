@@ -6,7 +6,7 @@ import csv, json, os, re
 import numpy as np
 
 AXES = ["ax", "ay", "az", "gx", "gy", "gz"]
-CLASSES = ["cercle", "eclair", "fente", "huit"]
+CLASSES = ["cercle", "eclair", "expe", "huit"]
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs("data_normalise", exist_ok=True)
 rng = np.random.default_rng(42)
@@ -19,7 +19,7 @@ if os.path.exists("data/augmentation_manifest.csv"):
 # Chargement
 gestes = []
 for f in sorted(os.listdir("data")):
-    m = re.match(r"^.+_(cercle|eclair|fente|huit)_\d+\.csv$", f)
+    m = re.match(r"^.+_(cercle|eclair|expe|huit)_\d+\.csv$", f)
     if m:
         x = np.loadtxt("data/" + f, delimiter=",", skiprows=1, usecols=range(2, 8))
         gestes.append((f, CLASSES.index(m[1]), source.get(f, f), x))
