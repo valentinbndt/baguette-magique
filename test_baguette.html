@@ -1,271 +1,122 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test de la baguette</title>
+<html lang="fr"><head><meta charset="UTF-8"><title>Test baguette</title>
 <style>
-:root{--desk:#008080;--win:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--navy:#000080;--blue:#1084d0;--red:#c00000}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%}
-body{background:var(--desk);font:14px/1.4 Tahoma,Verdana,sans-serif;color:#000;padding:16px 16px 52px}
-.w{background:var(--win);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;padding:3px;max-width:1200px;margin:0 auto}
-.t{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;font-weight:700;padding:4px 6px;display:flex;gap:6px;align-items:center}
-.t span{flex:1}.t i{font-style:normal;width:18px;height:16px;background:var(--win);color:#000;border:1px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);display:grid;place-items:center;font-size:10px;font-weight:700}
-.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--sh)}
-button,select{font:inherit;background:var(--win);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh);padding:5px 12px;min-height:32px;cursor:pointer;color:#000}
-button:active,button.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px var(--sh)}
-button:focus-visible,select:focus-visible{outline:1px dotted #000;outline-offset:-5px}
-button:disabled{color:var(--sh);text-shadow:1px 1px #fff;cursor:default}
-.sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);box-shadow:inset 1px 1px var(--dk)}
-.sep{width:2px;align-self:stretch;border-left:1px solid var(--sh);border-right:1px solid var(--hi)}
-.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px;padding:8px}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-.col{display:flex;flex-direction:column;gap:8px}
-fieldset{border:2px groove #fff;margin:0;padding:8px 10px 10px}
-legend{padding:0 4px}
-#cast{width:100%;min-height:64px;font-size:18px;font-weight:700}
-#raw{font:13px "Courier New",monospace;margin:0;padding:6px;white-space:pre}
-#big{font-size:34px;font-weight:700;text-align:center;padding:10px;min-height:68px;font-family:"Trebuchet MS",Tahoma,sans-serif}
-#res{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:14px}
-@media(max-width:500px){#res{grid-template-columns:minmax(0,1fr)}}
-#ico svg{width:150px;height:150px;display:block}
-#nom{font:700 clamp(28px,5vw,44px)/1.05 "Trebuchet MS",Tahoma,sans-serif;margin:0 0 4px}
-#sous{margin:0 0 10px;color:#333}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.duo h3{margin:0 0 4px;font-size:14px}
-.b{display:grid;grid-template-columns:68px minmax(0,1fr) 42px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
-.b div{height:16px;border:1px solid var(--sh);background:#fff}
-.b div s{display:block;height:100%;background:var(--navy)}
-.cnn .b div s{background:var(--red)}
-.b.max{font-weight:700}
-canvas{width:100%;height:150px;display:block}
-.scroll{overflow-x:auto;max-height:260px;overflow-y:auto}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{border:1px solid var(--sh);padding:3px 6px;text-align:left;white-space:nowrap}
-th{background:var(--win);position:sticky;top:0}
-td.ok{color:#006000;font-weight:700}td.ko{color:var(--red);font-weight:700}
-.status{display:flex;gap:4px;padding:3px 2px 0;flex-wrap:wrap}
-.status div{border:1px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:1px 6px;font-size:12px}
-.status div:first-child{flex:1}
-.task{position:fixed;left:0;right:0;bottom:0;height:36px;background:var(--win);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:0 4px;font-size:13px}
-.task b{border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:2px 8px}
-.task span{border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);padding:2px 10px;background:#d8d8d8}
-.task em{margin-left:auto;font-style:normal;border:1px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:2px 10px}
-.warn{color:var(--red)}
-#score{font-weight:700}
+html,body{margin:0;height:100%;font:13px Tahoma,Arial,sans-serif;background:#d4d0c8}
+body{display:flex;flex-direction:column}
+#bar{padding:4px;border-bottom:1px solid #808080;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.p{flex:1;display:flex;min-height:0;padding:6px;gap:6px}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+#big{font-size:28px;text-align:center;padding:10px;background:#fff;border:1px inset}
+pre,#hist{margin:0;background:#fff;border:1px inset;padding:4px;font:12px monospace}
+#hist{flex:1;overflow:auto}
+canvas{height:160px;width:100%;background:#fff;border:1px inset}
+.w{color:#a00}.ok{color:#080}
 </style></head><body>
-
-<div class="w">
- <div class="t"><span>Test de la baguette : MLP et CNN</span><i>_</i><i>□</i><i>×</i></div>
- <div class="bar">
-  <button id="bCon">Connecter la baguette</button>
-  <b id="hz">0 Hz</b>
-  <button id="bCal" disabled>Calibrer</button>
-  <span id="cal">non calibré</span>
-  <span class="sep"></span>
-  <button id="bFic">Ouvrir des fichiers CSV…</button>
-  <input type="file" id="fic" accept=".csv" multiple hidden>
- </div>
-
- <div class="grid">
-  <div class="col">
-   <fieldset><legend>Lancer un sort</legend>
-    <button id="cast" disabled>Lancer un sort (Espace)</button>
-    <p style="margin:8px 0 4px">Décompte
-     <select id="cd"><option value="0">0 s</option><option value="1">1 s</option><option value="3" selected>3 s</option></select></p>
-    <div id="big" class="sunk">Prêt</div>
-   </fieldset>
-   <fieldset><legend>Capteur en direct</legend>
-    <pre id="raw" class="sunk">ax   -      gx   -
-ay   -      gy   -
-az   -      gz   -</pre>
-   </fieldset>
-   <fieldset><legend>Sans baguette ?</legend>
-    <p style="margin:0">Ouvrez des fichiers de <b>data/</b> avec « Ouvrir des fichiers CSV ». Chaque geste est classé, et la page compte les bonnes réponses. Les 25 gestes du test, que les modèles n'ont jamais vus, sont marqués « test ».</p>
-   </fieldset>
-  </div>
-
-  <div class="col">
-   <div id="res" class="sunk">
-    <div id="ico"></div>
-    <div>
-     <p id="nom">En attente</p>
-     <p id="sous">Faites un geste avec la baguette, ou ouvrez un fichier.</p>
-     <div class="duo">
-      <div class="mlp"><h3>MLP</h3><div id="pMLP"></div></div>
-      <div class="cnn"><h3>CNN</h3><div id="pCNN"></div></div>
-     </div>
-    </div>
-   </div>
-   <fieldset><legend>Le geste (2 s) : gyroscope en haut, accéléromètre en bas</legend>
-    <canvas id="cv" class="sunk"></canvas>
-   </fieldset>
-   <fieldset><legend>Historique · <span id="score">0 geste</span></legend>
-    <div class="scroll sunk"><table>
-     <thead><tr><th>#</th><th>Source</th><th>Vrai geste</th><th>MLP</th><th>CNN</th></tr></thead>
-     <tbody id="hist"></tbody>
-    </table></div>
-   </fieldset>
-  </div>
- </div>
- <div class="status"><div id="statut">Chargement des modèles…</div><div id="infoM">-</div></div>
+<div id="bar">
+ <button id="bCon">Connecter</button> <b id="hz">0 Hz</b> |
+ <button id="bCal" disabled>Calibrer</button> <span id="cal">non calibré</span> |
+ <button id="bFic">Ouvrir des CSV</button><input type="file" id="fic" accept=".csv" multiple hidden> |
+ <span id="statut">Chargement des modèles…</span>
 </div>
-<div class="task"><b>Démarrer</b><span>test_baguette.html</span><em id="horl">--:--</em></div>
+
+<div class="p">
+ <div class="col" style="width:330px">
+  <pre id="raw">ax -   gx -
+ay -   gy -
+az -   gz -</pre>
+  <div>Décompte <select id="cd"><option value="0">0 s</option><option value="1">1 s</option><option value="3" selected>3 s</option></select>
+   <button id="bRec" disabled>Tester un geste (Espace)</button></div>
+  <pre id="pMLP">MLP</pre>
+  <pre id="pCNN">CNN</pre>
+  <div id="score">0 geste</div>
+ </div>
+ <div class="col" style="flex:1"><div id="big">Prêt</div><canvas id="cv"></canvas><div id="hist"></div></div>
+</div>
 
 <script src="modeles_web/modele_mlp.js"></script>
 <script src="modeles_web/modele_cnn.js"></script>
 <script>
-{
-const $ = i => document.getElementById(i);
-const CL = ["cercle", "eclair", "expe", "huit", "triangle"], NOMS = {cercle: "Cercle", eclair: "Éclair", expe: "Expelliarmus", huit: "Huit", triangle: "Triangle"};
-const AX = ["ax", "ay", "az", "gx", "gy", "gz"], N = 200;
-const ICO = {
- cercle: '<circle cx="50" cy="50" r="34" fill="none" stroke="#000080" stroke-width="8"/>',
- eclair: '<path d="M58 6 L22 56 H46 L36 94 L78 40 H54 Z" fill="#ffd000" stroke="#000" stroke-width="3" stroke-linejoin="round"/>',
- expe: '<path d="M10 62 Q50 20 80 40" fill="none" stroke="#c00000" stroke-width="8" stroke-linecap="round"/><path d="M70 22 L92 46 L62 52 Z" fill="#c00000"/>',
- huit: '<circle cx="50" cy="30" r="20" fill="none" stroke="#000080" stroke-width="8"/><circle cx="50" cy="70" r="20" fill="none" stroke="#000080" stroke-width="8"/>',
- triangle: '<path d="M50 12 L90 86 H10 Z" fill="none" stroke="#000080" stroke-width="8" stroke-linejoin="round"/>',
- "?": '<text x="50" y="68" font-size="56" text-anchor="middle" font-family="Tahoma" fill="#808080">?</text>'
-};
-const svg = k => `<svg viewBox="0 0 100 100" role="img" aria-label="${NOMS[k] || "inconnu"}">${ICO[k] || ICO["?"]}</svg>`;
+const $=i=>document.getElementById(i),AX=['ax','ay','az','gx','gy','gz'],CL=['cercle','eclair','expe','huit','triangle'],N=200;
 
-/* ---------- les modèles, recodés en JavaScript ---------- */
-const relu = a => a.map(v => v > 0 ? v : 0);
-function lin(W, b, x) { return W.map((row, o) => { let s = b[o]; for (let i = 0; i < row.length; i++) s += row[i] * x[i]; return s }) }
-function conv(W, b, inp) {            // inp : [canal][temps], noyau 5, padding 2
- const T = inp[0].length, C = inp.length, K = W[0][0].length, P = (K - 1) / 2;
- return W.map((Wo, o) => { const out = new Float64Array(T);
-  for (let t = 0; t < T; t++) { let s = b[o];
-   for (let c = 0; c < C; c++) { const w = Wo[c], x = inp[c];
-    for (let k = 0; k < K; k++) { const j = t + k - P; if (j >= 0 && j < T) s += w[k] * x[j] } }
-   out[t] = s > 0 ? s : 0 }       // ReLU directement
-  return out });
-}
-const pool2 = m => m.map(a => { const o = new Float64Array(a.length >> 1); for (let i = 0; i < o.length; i++) o[i] = Math.max(a[2 * i], a[2 * i + 1]); return o });
-function mlp(M, z) {                   // z : [200][axes du modèle]
- const P = M.poids, x = z.flat();
- return lin(P["reseau.6.weight"], P["reseau.6.bias"], relu(lin(P["reseau.4.weight"], P["reseau.4.bias"], relu(lin(P["reseau.1.weight"], P["reseau.1.bias"], x)))));
-}
-function cnn(M, z) {
- const P = M.poids, inp = z[0].map((_, a) => z.map(r => r[a]));      // permute : [axe][temps]
- let h = pool2(conv(P["extracteur.0.weight"], P["extracteur.0.bias"], inp));
- h = pool2(conv(P["extracteur.3.weight"], P["extracteur.3.bias"], h));
- h = conv(P["extracteur.6.weight"], P["extracteur.6.bias"], h);
- const moy = h.map(a => a.reduce((s, v) => s + v, 0) / a.length);
- return lin(P["classifieur.2.weight"], P["classifieur.2.bias"], moy);
-}
-const softmax = s => { const m = Math.max(...s), e = s.map(v => Math.exp(v - m)), t = e.reduce((a, b) => a + b, 0); return e.map(v => v / t) };
-const MOD = [["MLP", window.MODELE_MLP, mlp], ["CNN", window.MODELE_CNN, cnn]].filter(m => m[1]);
+// --- les deux modèles recodés en JavaScript (les poids viennent de modeles_web/, écrits par la dernière cellule des notebooks)
+const relu=a=>a.map(v=>v>0?v:0);
+const lin=(W,b,x)=>W.map((r,o)=>{let s=b[o];for(let i=0;i<r.length;i++)s+=r[i]*x[i];return s});
+function conv(W,b,inp){const T=inp[0].length;return W.map((Wo,o)=>{const out=new Float64Array(T);
+ for(let t=0;t<T;t++){let s=b[o];for(let c=0;c<inp.length;c++)for(let k=0;k<5;k++){const j=t+k-2;if(j>=0&&j<T)s+=Wo[c][k]*inp[c][j]}out[t]=s>0?s:0}return out})}
+const pool=m=>m.map(a=>{const o=new Float64Array(a.length>>1);for(let i=0;i<o.length;i++)o[i]=Math.max(a[2*i],a[2*i+1]);return o});
+function mlp(P,z){const x=z.flat();return lin(P['reseau.6.weight'],P['reseau.6.bias'],relu(lin(P['reseau.4.weight'],P['reseau.4.bias'],relu(lin(P['reseau.1.weight'],P['reseau.1.bias'],x)))))}
+function cnn(P,z){let h=z[0].map((_,a)=>z.map(r=>r[a]));
+ h=pool(conv(P['extracteur.0.weight'],P['extracteur.0.bias'],h));h=pool(conv(P['extracteur.3.weight'],P['extracteur.3.bias'],h));h=conv(P['extracteur.6.weight'],P['extracteur.6.bias'],h);
+ return lin(P['classifieur.2.weight'],P['classifieur.2.bias'],h.map(a=>a.reduce((s,v)=>s+v,0)/a.length))}
+const soft=s=>{const m=Math.max(...s),e=s.map(v=>Math.exp(v-m)),t=e.reduce((a,b)=>a+b,0);return e.map(v=>v/t)};
+const MOD=[['MLP',window.MODELE_MLP,mlp],['CNN',window.MODELE_CNN,cnn]].filter(m=>m[1]);
+const axes=(M,z6)=>z6.map(r=>M.axes.map(a=>r[a]));
+const norm=(M,g)=>g.map(r=>AX.map((a,j)=>(r[a]-M.moyenne[j])/M.ecart_type[j]));
+const predire=g=>MOD.map(([n,M,f])=>{const p=soft(f(M.poids,axes(M,norm(M,g))));return{n,p,k:p.indexOf(Math.max(...p))}});
 
-// garde les axes du modèle dans un geste normalisé sur 6 axes
-const choisir = (M, z6) => z6.map(r => M.axes.map(a => r[a]));
-function normaliser(M, brut) { return brut.map(r => AX.map((a, j) => (r[a] - M.moyenne[j]) / M.ecart_type[j])) }
-function predire(brut) {
- return MOD.map(([nom, M, f]) => { const p = softmax(f(M, choisir(M, normaliser(M, brut)))); return {nom, p, k: p.indexOf(Math.max(...p))} });
-}
+// vérification au chargement : la page doit retrouver les sorties de PyTorch
+{let e=0;for(const[,M,f]of MOD)for(const v of M.verification)f(M.poids,axes(M,v.x)).forEach((x,i)=>e=Math.max(e,Math.abs(x-v.sortie[i])));
+ const manque=['MLP','CNN'].filter(n=>!MOD.some(m=>m[0]==n));
+ $('statut').textContent=!MOD.length?'Aucun modèle : lancez la dernière cellule de mlp.ipynb et cnn.ipynb':
+  (e<1e-3?'Modèles OK':'Calculs différents de PyTorch !')+' — '+MOD.map(([n,M])=>`${n} ${M.axes.length} axes, test ${Math.round(M.precision_test*100)} %`).join(', ')+(manque.length?' — manque '+manque.join(', '):'');
+ $('statut').className=MOD.length&&e<1e-3&&!manque.length?'ok':'w'}
 
-/* ---------- vérification : la page refait les calculs de PyTorch sur 2 gestes de test ---------- */
-{
- const manque = ["MLP", "CNN"].filter(n => !MOD.some(m => m[0] == n));
- let ecart = 0;
- for (const [, M, f] of MOD) for (const v of M.verification) { const s = f(M, choisir(M, v.x)); s.forEach((x, i) => ecart = Math.max(ecart, Math.abs(x - v.sortie[i]))) }
- $("statut").textContent = MOD.length ? (ecart < 1e-3 ? `Modèles chargés, calculs identiques à PyTorch (écart ${ecart.toExponential(1)})` : `Attention : la page ne retrouve pas les sorties de PyTorch (écart ${ecart.toFixed(3)})`) : "Aucun modèle : lancez la dernière cellule de mlp.ipynb et cnn.ipynb";
- if (manque.length && MOD.length) $("statut").textContent += ` · manquant : ${manque.join(", ")} (lancez la dernière cellule du notebook)`;
- $("statut").className = ecart < 1e-3 && MOD.length ? "" : "warn";
- $("infoM").textContent = MOD.map(([n, M]) => `${n} : ${M.axes.length} axes, test ${Math.round(M.precision_test * 100)} %`).join(" · ") || "-";
+// --- affichage d'un résultat
+let nb=0,nv=0,bon={MLP:0,CNN:0};
+const big=t=>$('big').textContent=t;
+function resultat(g,source,vrai,test){
+ const R=predire(g);if(!R.length)return;
+ R.forEach(r=>$('p'+r.n).textContent=r.n+'\n'+CL.map((c,i)=>`${c.padEnd(9)}${'#'.repeat(Math.round(r.p[i]*20)).padEnd(20,'.')} ${Math.round(r.p[i]*100)} %`).join('\n'));
+ const c=R.find(r=>r.n=='CNN')||R[0];big(CL[c.k]+(vrai?(CL[c.k]==vrai?'  ✓':'  ✗ ('+vrai+')'):''));
+ plot(g);nb++;if(vrai){nv++;R.forEach(r=>{if(CL[r.k]==vrai)bon[r.n]++})}
+ $('score').textContent=`${nb} geste(s)`+(nv?` — bonnes réponses sur ${nv} : `+R.map(r=>`${r.n} ${bon[r.n]}`).join(', '):'');
+ const d=document.createElement('div');
+ d.textContent=`${nb}. ${source}${test?' [test]':''} → `+R.map(r=>`${r.n} ${CL[r.k]} ${Math.round(r.p[r.k]*100)}%`).join(' | ')+(vrai?`  (vrai : ${vrai})`:'');
+ if(vrai)d.className=R.every(r=>CL[r.k]==vrai)?'ok':'w';$('hist').prepend(d);
 }
+function plot(g){const cv=$('cv'),W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight,c=cv.getContext('2d'),h=H/2;
+ [[['gx','gy','gz'],0,50],[['ax','ay','az'],h,1.2]].forEach(([k,y0,mn])=>{let m=mn;g.forEach(r=>k.forEach(a=>m=Math.max(m,Math.abs(r[a]))));
+  c.fillStyle='#000';c.fillText(m.toFixed(1)+(mn>5?' °/s':' g'),2,y0+10);
+  ['#d00','#080','#00d'].forEach((col,j)=>{c.strokeStyle=col;c.beginPath();g.forEach((r,i)=>c.lineTo(i*W/(N-1),y0+h/2-r[k[j]]/m*h/2*.9));c.stroke()})})}
 
-/* ---------- affichage ---------- */
-function barres(id, p, k) {
- $(id).innerHTML = CL.map((c, i) => `<div class="b${i == k ? " max" : ""}"><span>${c}</span><div><s style="width:${(p[i] * 100).toFixed(1)}%"></s></div><span>${Math.round(p[i] * 100)} %</span></div>`).join("");
-}
-function tracer(brut) {
- const cv = $("cv"), W = cv.width = cv.clientWidth * devicePixelRatio, H = cv.height = cv.clientHeight * devicePixelRatio, c = cv.getContext("2d");
- c.clearRect(0, 0, W, H); const h = H / 2;
- [[["gx", "gy", "gz"], 0, 50], [["ax", "ay", "az"], h, 1.2]].forEach(([ks, y0, mn]) => {
-  let m = mn; brut.forEach(r => ks.forEach(k => m = Math.max(m, Math.abs(r[k]))));
-  c.strokeStyle = "#c0c0c0"; c.beginPath(); c.moveTo(0, y0 + h / 2); c.lineTo(W, y0 + h / 2); c.stroke();
-  ["#c00000", "#008000", "#000080"].forEach((col, j) => { c.strokeStyle = col; c.lineWidth = 1.5 * devicePixelRatio; c.beginPath();
-   brut.forEach((r, i) => c.lineTo(i * W / (N - 1), y0 + h / 2 - r[ks[j]] / m * h / 2 * .9)); c.stroke() });
-  c.fillStyle = "#000"; c.font = `${11 * devicePixelRatio}px Tahoma`; c.fillText(`${ks.join(" ")} (max ${m.toFixed(m > 5 ? 0 : 1)}${mn > 5 ? " °/s" : " g"})`, 4, y0 + 12 * devicePixelRatio);
- });
-}
-let nb = 0, bonsM = 0, bonsC = 0, nbVrai = 0;
-function montrer(brut, source, vrai, marque) {
- const R = predire(brut); if (!R.length) return;
- const ref = R.find(r => r.nom == "CNN") || R[0], c = CL[ref.k];
- $("ico").innerHTML = svg(c); $("nom").textContent = NOMS[c];
- $("sous").textContent = `${ref.nom} : sûr à ${Math.round(ref.p[ref.k] * 100)} %` + (R.length > 1 ? (R[0].k == R[1].k ? " · les deux modèles sont d'accord" : ` · le ${R[0].nom} dit « ${NOMS[CL[R[0].k]]} »`) : "") + (vrai ? ` · vrai geste : ${NOMS[vrai]}` : "");
- R.forEach(r => barres("p" + r.nom, r.p, r.k));
- tracer(brut);
- nb++; const cell = n => { const r = R.find(x => x.nom == n); if (!r) return "<td>-</td>"; const k = CL[r.k]; return `<td class="${vrai ? (k == vrai ? "ok" : "ko") : ""}">${k} ${Math.round(r.p[r.k] * 100)} %</td>` };
- if (vrai) { nbVrai++; R.forEach(r => { if (CL[r.k] == vrai) r.nom == "MLP" ? bonsM++ : bonsC++ }) }
- const tr = document.createElement("tr");
- tr.innerHTML = `<td>${nb}</td><td></td><td>${vrai || "?"}${marque ? " (test)" : ""}</td>${cell("MLP")}${cell("CNN")}`;
- tr.children[1].textContent = source;
- $("hist").prepend(tr);
- $("score").textContent = `${nb} geste${nb > 1 ? "s" : ""}` + (nbVrai ? ` · bonnes réponses sur ${nbVrai} : MLP ${bonsM}, CNN ${bonsC}` : "");
-}
+// --- fichiers CSV (sans baguette)
+$('bFic').onclick=()=>$('fic').click();
+$('fic').onchange=async e=>{const T=new Set(MOD[0]?.[1].fichiers_test||[]);
+ for(const f of e.target.files){try{
+  const L=(await f.text()).trim().split(/\r?\n/).map(l=>l.split(',')),h=L[0].map(x=>x.trim().split('_')[0]),ix=AX.map(a=>h.indexOf(a));
+  if(ix.some(i=>i<0))throw Error('colonnes ax..gz introuvables');
+  let g=L.slice(1).filter(r=>r.length>5).map(r=>Object.fromEntries(AX.map((a,j)=>[a,+r[ix[j]]])));
+  if(g.length>=590&&g.length<=610)g=Array.from({length:N},(_,i)=>Object.fromEntries(AX.map(a=>[a,(g[3*i][a]+g[3*i+1][a]+g[3*i+2][a])/3])));  // 300 Hz -> 100 Hz
+  if(g.length<N)throw Error(g.length+' lignes');if(g.length>N){const d=(g.length-N)>>1;g=g.slice(d,d+N)}
+  resultat(g,f.name,(f.name.match(/(cercle|eclair|expe|huit|triangle)/)||[])[1],T.has(f.name));
+ }catch(err){const d=document.createElement('div');d.className='w';d.textContent=f.name+' : '+err.message;$('hist').prepend(d)}}
+ e.target.value=''};
 
-/* ---------- fichiers CSV ---------- */
-$("bFic").onclick = () => $("fic").click();
-$("fic").onchange = async e => {
- const test = new Set((MOD[0]?.[1].fichiers_test) || []);
- for (const f of e.target.files) {
-  try {
-   const L = (await f.text()).trim().split(/\r?\n/).map(l => l.split(","));
-   const h = L[0].map(x => x.trim().split("_")[0]), idx = AX.map(a => h.indexOf(a));
-   if (idx.some(i => i < 0)) throw new Error("colonnes ax…gz introuvables");
-   let rows = L.slice(1).filter(r => r.length > 5).map(r => Object.fromEntries(AX.map((a, j) => [a, +r[idx[j]]])));
-   if (rows.length >= 590 && rows.length <= 610) rows = Array.from({length: N}, (_, i) => Object.fromEntries(AX.map(a => [a, (rows[3 * i][a] + rows[3 * i + 1][a] + rows[3 * i + 2][a]) / 3])));
-   if (rows.length < N) throw new Error(`${rows.length} lignes au lieu de 200`);
-   if (rows.length > N) { const d = (rows.length - N) >> 1; rows = rows.slice(d, d + N) }
-   const vrai = (f.name.match(/(cercle|eclair|expe|huit|triangle)/) || [])[1];
-   montrer(rows, f.name, vrai, test.has(f.name));
-  } catch (err) { const tr = document.createElement("tr"); tr.innerHTML = `<td colspan="5" class="ko"></td>`; tr.firstChild.textContent = `${f.name} : ${err.message}`; $("hist").prepend(tr) }
- }
- e.target.value = "";
-};
-
-/* ---------- baguette en direct (même protocole que baguette.html) ---------- */
-let st = "idle", buf = [], last = null, cnt = 0, cal = null, tmr;
-const big = t => $("big").textContent = t;
-$("bCon").onclick = async () => {
- if (!("serial" in navigator)) { big("Utilisez Chrome ou Edge"); return }
- try {
-  const p = await navigator.serial.requestPort(); await p.open({baudRate: 115200});
-  const e = new TextEncoderStream(); e.readable.pipeTo(p.writable); e.writable.getWriter().write("t\n");
-  const d = new TextDecoderStream(); p.readable.pipeTo(d.writable); const r = d.readable.getReader(); let b = "";
-  $("bCon").textContent = "Connectée"; $("bCon").classList.add("on"); $("cast").disabled = $("bCal").disabled = false;
-  for (;;) { const {value, done} = await r.read(); if (done) break; b += value; let i; while ((i = b.indexOf("\n")) >= 0) { ligne(b.slice(0, i)); b = b.slice(i + 1) } }
- } catch (err) { big("Série : " + err.message) }
- $("bCon").textContent = "Connecter la baguette"; $("bCon").classList.remove("on"); $("cast").disabled = $("bCal").disabled = true;
-};
-function ligne(l) {
- const k = {}; for (const p of l.split(",")) { const j = p.indexOf(":"); if (j > 0) k[p.slice(0, j)] = +p.slice(j + 1) }
- if (k.gx === undefined) return;
- const b = cal || {gx: 0, gy: 0, gz: 0};
- const s = {ax: k.ax_x100 / 100, ay: k.ay_x100 / 100, az: k.az_x100 / 100, gx: k.gx - b.gx, gy: k.gy - b.gy, gz: k.gz - b.gz};
- if (AX.some(a => isNaN(s[a]))) return;
- last = s; cnt++;
- if (st == "rec" || st == "cal") { buf.push(s); if (buf.length == N) { const m = st; st = "idle"; m == "cal" ? finCal() : (big("Analyse…"), montrer(buf, "baguette", null, false), big("Prêt")) } }
-}
-const f = (v, d) => v.toFixed(d).padStart(7);
-setInterval(() => { if (last) $("raw").textContent = `ax ${f(last.ax, 2)}   gx ${f(last.gx, 1)}\nay ${f(last.ay, 2)}   gy ${f(last.gy, 1)}\naz ${f(last.az, 2)}   gz ${f(last.gz, 1)}` }, 100);
-setInterval(() => { $("hz").textContent = cnt + " Hz"; cnt = 0; const d = new Date(); $("horl").textContent = d.toTimeString().slice(0, 5) }, 1000);
-function bip(h) { try { const a = bip.c = bip.c || new AudioContext(), o = a.createOscillator(); o.frequency.value = h; o.connect(a.destination); o.start(); o.stop(a.currentTime + .1) } catch (e) {} }
-function lancer() {
- if (st != "idle" || $("cast").disabled) return;
- let n = +$("cd").value; st = "cd";
- const t = () => { if (n > 0) { big(n); bip(660); n--; tmr = setTimeout(t, 1000) } else { big("GO !"); bip(1320); buf = []; st = "rec" } }; t();
-}
-$("cast").onclick = e => { e.target.blur(); lancer() };
-$("bCal").onclick = () => { if (st == "idle") { cal = null; buf = []; st = "cal"; big("Ne bougez pas…") } };
-function finCal() {
- const m = k => buf.reduce((s, r) => s + r[k], 0) / N, sd = k => { const u = m(k); return Math.sqrt(buf.reduce((s, r) => s + (r[k] - u) ** 2, 0) / N) };
- if (Math.max(sd("gx"), sd("gy"), sd("gz")) > 2) { big("Raté : vous avez bougé"); return }
- cal = {gx: m("gx"), gy: m("gy"), gz: m("gz")}; big("Calibré");
- $("cal").textContent = `biais ${cal.gx.toFixed(1)} / ${cal.gy.toFixed(1)} / ${cal.gz.toFixed(1)} °/s`;
-}
-addEventListener("keydown", e => { if (e.code == "Space" && e.target.tagName != "SELECT") { e.preventDefault(); if (!e.repeat) lancer() } });
-$("ico").innerHTML = svg("?");
-}
+// --- baguette (même protocole que baguette.html)
+let st='idle',buf=[],last=null,cnt=0,cal=null;
+$('bCon').onclick=async()=>{
+ try{const p=await navigator.serial.requestPort();await p.open({baudRate:115200});
+  const e=new TextEncoderStream();e.readable.pipeTo(p.writable);e.writable.getWriter().write('t\n');
+  const d=new TextDecoderStream();p.readable.pipeTo(d.writable);const r=d.readable.getReader();let b='';
+  $('bCon').textContent='Connecté';$('bRec').disabled=$('bCal').disabled=false;
+  for(;;){const{value,done}=await r.read();if(done)break;b+=value;let i;while((i=b.indexOf('\n'))>=0){line(b.slice(0,i));b=b.slice(i+1)}}
+ }catch(e){big('Série : '+e.message)}
+ $('bCon').textContent='Connecter';$('bRec').disabled=$('bCal').disabled=true};
+function line(l){const k={};for(const p of l.split(',')){const j=p.indexOf(':');if(j>0)k[p.slice(0,j)]=+p.slice(j+1)}
+ if(k.gx===undefined)return;const b=cal||{gx:0,gy:0,gz:0};
+ const s={ax:k.ax_x100/100,ay:k.ay_x100/100,az:k.az_x100/100,gx:k.gx-b.gx,gy:k.gy-b.gy,gz:k.gz-b.gz};
+ if(AX.some(a=>isNaN(s[a])))return;last=s;cnt++;
+ if(st=='rec'||st=='cal'){buf.push(s);if(buf.length==N){const m=st;st='idle';m=='cal'?endCal():resultat(buf,'baguette')}}}
+const f=(v,d)=>v.toFixed(d).padStart(8);
+setInterval(()=>{if(last)$('raw').textContent=`ax ${f(last.ax,3)}   gx ${f(last.gx,1)}\nay ${f(last.ay,3)}   gy ${f(last.gy,1)}\naz ${f(last.az,3)}   gz ${f(last.gz,1)}`},100);
+setInterval(()=>{$('hz').textContent=cnt+' Hz';cnt=0},1000);
+function beep(h){try{const a=beep.c=beep.c||new AudioContext(),o=a.createOscillator();o.frequency.value=h;o.connect(a.destination);o.start();o.stop(a.currentTime+.1)}catch(e){}}
+function start(){if(st!='idle'||$('bRec').disabled)return;let n=+$('cd').value;st='cd';
+ const t=()=>{if(n>0){big(n);beep(660);n--;setTimeout(t,1000)}else{big('GO !');beep(1320);buf=[];st='rec'}};t()}
+$('bRec').onclick=e=>{e.target.blur();start()};
+$('bCal').onclick=()=>{if(st=='idle'){cal=null;buf=[];st='cal';big('Calibration : ne bougez pas')}};
+function endCal(){const m=k=>buf.reduce((s,r)=>s+r[k],0)/N,sd=k=>{const u=m(k);return Math.sqrt(buf.reduce((s,r)=>s+(r[k]-u)**2,0)/N)};
+ if(Math.max(sd('gx'),sd('gy'),sd('gz'))>2){big('Calibration ratée (bougé)');return}
+ cal={gx:m('gx'),gy:m('gy'),gz:m('gz')};big('Calibré');$('cal').textContent=`biais ${cal.gx.toFixed(2)} / ${cal.gy.toFixed(2)} / ${cal.gz.toFixed(2)} °/s`}
+addEventListener('keydown',e=>{if(e.code=='Space'&&e.target.tagName!='SELECT'){e.preventDefault();if(!e.repeat)start()}});
 </script></body></html>
